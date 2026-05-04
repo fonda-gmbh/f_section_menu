@@ -11,6 +11,7 @@ use TYPO3\CMS\Backend\Controller\Event\ModifyPageLayoutContentEvent;
 use TYPO3\CMS\Backend\Module\ModuleData;
 use TYPO3\CMS\Backend\View\PageViewMode;
 use TYPO3\CMS\Core\Attribute\AsEventListener;
+use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Database\Query\Restriction\DeletedRestriction;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -22,10 +23,15 @@ final readonly class PageLayoutContentEventListener
 {
     public function __construct(
         private ViewFactoryInterface $viewFactory,
+        private ExtensionConfiguration $extensionConfiguration,
     ) {}
 
     public function __invoke(ModifyPageLayoutContentEvent $event): void
     {
+        if (!(bool)$this->extensionConfiguration->get('f_section_menu', 'layoutPreview')) {
+            return;
+        }
+
         $pageId = $this->getPageId($event->getRequest());
         if ($pageId === 0) {
             return;
