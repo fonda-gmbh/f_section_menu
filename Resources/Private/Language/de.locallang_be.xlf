@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+	<file source-language="en" target-language="de" original="" datatype="plaintext" date="2026-04-13T00:00:00+00:00">
+		<body>
+			<trans-unit id="tt_content.section_header">
+				<source>Section Header</source>
+				<target>Bereichsüberschrift</target>
+			</trans-unit>
+			<trans-unit id="tt_content.section_header.description">
+				<source>If filled, it will be shown in the section menu below the hero element</source>
+				<target>Alternativer Titel für Bereichsmenü anstatt der Überschrift.</target>
+			</trans-unit>
+			<trans-unit id="tt_content.section_header_use_default">
+				<source>Use Header field</source>
+				<target>Überschrift-Feld verwenden</target>
+			</trans-unit>
+			<trans-unit id="tt_content.section_header_use_default.description">
+				<source>Use header if filled instead of custom value</source>
+				<target>Benutze den Titel falls gefüllt anstatt des definierten Werts</target>
+			</trans-unit>
+			<trans-unit id="tt_content.section_header.palette">
+				<source>Section Header</source>
+				<target>Bereichsmenü</target>
+			</trans-unit>
+			<trans-unit id="tt_content.section_menu">
+				<source>Section Menu</source>
+				<target>Bereichsmenü</target>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

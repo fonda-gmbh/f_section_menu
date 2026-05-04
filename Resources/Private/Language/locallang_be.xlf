@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+	<file source-language="en" original="EXT:f_section_menu/Resources/Private/Language/locallang_be.xlf" datatype="plaintext" product-name="f_section_menu" date="2026-04-13T00:00:00+00:00">
+		<header></header>
+		<body>
+			<trans-unit id="tt_content.section_header">
+				<source>Section Header</source>
+			</trans-unit>
+			<trans-unit id="tt_content.section_header.description">
+				<source>If filled, it will be shown in the section menu below the hero element</source>
+			</trans-unit>
+			<trans-unit id="tt_content.section_header_use_default">
+				<source>Use Header field</source>
+			</trans-unit>
+			<trans-unit id="tt_content.section_header_use_default.description">
+				<source>Use header if filled instead of custom value</source>
+			</trans-unit>
+			<trans-unit id="tt_content.section_header.palette">
+				<source>Section Header</source>
+			</trans-unit>
+			<trans-unit id="tt_content.section_menu">
+				<source>Section Menu</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>
