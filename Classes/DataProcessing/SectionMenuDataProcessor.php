@@ -32,6 +32,8 @@ class SectionMenuDataProcessor implements DataProcessorInterface
             /** @var Record $record */
             if ($record->has('section_header') && !empty($record->get('section_header'))) {
                 $sectionMenu[$record->get('uid')] = $record->get('section_header');
+            } elseif ($record->has('section_header_menu') && !empty($record->get('section_header_menu'))) {
+                $sectionMenu[$record->get('uid')] = $record->get('section_header_menu');
             } elseif ($record->has('section_header_use_default')
                 && $record->get('section_header_use_default')
                 && $record->has('header')

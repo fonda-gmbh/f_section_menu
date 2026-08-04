@@ -13,6 +13,13 @@ $newColumns = [
             'size' => '15',
         ],
     ],
+    'section_header_menu' => [
+        'label' => 'f_section_menu.be:tt_content.section_header_menu',
+        'config' => [
+            'type' => 'input',
+            'size' => '15',
+        ],
+    ],
     'section_header_use_default' => [
         'label' => 'f_section_menu.be:tt_content.section_header_use_default',
         'description' => 'f_section_menu.be:tt_content.section_header_use_default.description',
@@ -32,5 +39,5 @@ ExtensionManagementUtility::addToAllTCAtypes(
 
 $GLOBALS['TCA']['tt_content']['palettes']['paletteThemeSectionHeader'] = [
     'label' => 'f_section_menu.be:tt_content.section_header.palette',
-    'showitem' => 'section_header_use_default,section_header',
+    'showitem' => 'section_header_use_default,section_header,section_header_menu',
 ];

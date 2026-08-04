@@ -14,6 +14,10 @@
 				<source>Use Header field</source>
 				<target>Überschrift-Feld verwenden</target>
 			</trans-unit>
+			<trans-unit id="tt_content.section_header_menu">
+				<source>Alternative menu text</source>
+				<target>Alternativer Text Menü</target>
+			</trans-unit>
 			<trans-unit id="tt_content.section_header_use_default.description">
 				<source>Use header if filled instead of custom value</source>
 				<target>Benutze den Titel falls gefüllt anstatt des definierten Werts</target>
