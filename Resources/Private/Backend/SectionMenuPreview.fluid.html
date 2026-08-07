@@ -17,7 +17,12 @@
 							uid="{record.uid}"
 							table="tt_content"
 							returnUrl="{returnUrl}"
-							>{f:if(condition: record.section_header, then: record.section_header, else: record.header)}
+							>
+							<f:if condition="{record.section_header_menu}">
+								<f:then>{record.section_header_menu}</f:then>
+								<f:else if="{record.section_header}">{record.section_header}</f:else>
+								<f:else>{record.header}</f:else>
+							</f:if>
 						</backend:link.editRecord>
 					</li>
 				</f:for>

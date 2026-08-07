@@ -18,7 +18,10 @@ class AfterPageContentPreviewRenderedEventListener
 
         if (!$sectionHeader && $row['section_header_use_default'] && !empty($row['header'])) {
             $sectionHeader = $row['header'];
+        } elseif (!$sectionHeader && $row['section_header_menu']) {
+            $sectionHeader = $row['section_header_menu'];
         }
+
         if (!$sectionHeader) {
             return;
         }

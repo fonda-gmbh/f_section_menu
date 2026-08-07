@@ -71,7 +71,7 @@ final readonly class PageLayoutContentEventListener
         $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)->getQueryBuilderForTable('tt_content');
         $queryBuilder->getRestrictions()->removeAll()->add(GeneralUtility::makeInstance(DeletedRestriction::class));
         $raw = $queryBuilder
-            ->select('uid', 'header', 'section_header', 'section_header_use_default')
+            ->select('uid', 'header', 'section_header', 'section_header_use_default', 'section_header_menu')
             ->from('tt_content')
             ->where(
                 $queryBuilder->expr()->eq('colPos', $queryBuilder->createNamedParameter(0, ParameterType::INTEGER)),
@@ -85,6 +85,8 @@ final readonly class PageLayoutContentEventListener
         $sectionMenu = [];
         foreach ($raw as $row) {
             if ($row['section_header'] !== '') {
+                $sectionMenu[] = $row;
+            } elseif ($row['section_header_menu'] !== '') {
                 $sectionMenu[] = $row;
             } elseif ($row['section_header_use_default'] && $row['header']) {
                 $sectionMenu[] = $row;

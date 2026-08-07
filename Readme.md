@@ -4,10 +4,11 @@ TYPO3 extension that adds section menu fields to `tt_content` and provides backe
 
 ## What it does
 
-Adds two fields to every content element:
+Adds following fields to every content element:
 
 - **Section Header** (`section_header`) — custom label used as anchor in the section navigation
 - **Use Header field** (`section_header_use_default`) — use the element's standard header instead of a custom value
+- **Section Menu** (`section_header_menu`) — used text for the section menu
 
 These fields are used to build an anchor navigation (section menu) from content elements on a page, typically rendered below the hero element.
 
@@ -30,3 +31,6 @@ page.10.dataProcessing {
 }
 ```
 
+## Credits
+
+Made by Fonda with ♥
