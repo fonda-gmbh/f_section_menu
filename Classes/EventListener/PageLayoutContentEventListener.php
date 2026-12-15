@@ -12,8 +12,11 @@ use TYPO3\CMS\Backend\Module\ModuleData;
 use TYPO3\CMS\Backend\View\PageViewMode;
 use TYPO3\CMS\Core\Attribute\AsEventListener;
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
+use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Database\Query\Restriction\DeletedRestriction;
+use TYPO3\CMS\Core\Database\Query\Restriction\WorkspaceRestriction;
+use TYPO3\CMS\Core\Domain\Repository\PageRepository;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Core\View\ViewFactoryData;
 use TYPO3\CMS\Core\View\ViewFactoryInterface;
@@ -24,6 +27,8 @@ final readonly class PageLayoutContentEventListener
     public function __construct(
         private ViewFactoryInterface $viewFactory,
         private ExtensionConfiguration $extensionConfiguration,
+        private Context $context,
+        private PageRepository $pageRepository,
     ) {}
 
     public function __invoke(ModifyPageLayoutContentEvent $event): void
@@ -69,9 +74,12 @@ final readonly class PageLayoutContentEventListener
     private function getSectionMenuItems(int $pageId, int $languageId): array
     {
         $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)->getQueryBuilderForTable('tt_content');
-        $queryBuilder->getRestrictions()->removeAll()->add(GeneralUtility::makeInstance(DeletedRestriction::class));
+        $queryBuilder->getRestrictions()
+            ->removeAll()
+            ->add(GeneralUtility::makeInstance(DeletedRestriction::class))
+            ->add(GeneralUtility::makeInstance(WorkspaceRestriction::class, (int)$this->context->getPropertyFromAspect('workspace', 'id', 0)));
         $raw = $queryBuilder
-            ->select('uid', 'header', 'section_header', 'section_header_use_default', 'section_header_menu')
+            ->select('uid', 'pid', 't3ver_wsid', 't3ver_oid', 't3ver_state', 'header', 'section_header', 'section_header_use_default', 'section_header_menu')
             ->from('tt_content')
             ->where(
                 $queryBuilder->expr()->eq('colPos', $queryBuilder->createNamedParameter(0, ParameterType::INTEGER)),
@@ -84,6 +92,11 @@ final readonly class PageLayoutContentEventListener
 
         $sectionMenu = [];
         foreach ($raw as $row) {
+            // Overlays the workspace version; delete placeholders come back as false
+            $this->pageRepository->versionOL('tt_content', $row, false, true);
+            if (!is_array($row)) {
+                continue;
+            }
             if ($row['section_header'] !== '') {
                 $sectionMenu[] = $row;
             } elseif ($row['section_header_menu'] !== '') {
